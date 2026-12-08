@@ -471,7 +471,7 @@
 
 #figure(
   ```antlr
-  fragment COMMENT
+  fragment BLOCK_COMMENT
       :   '/*' .*? '*/'
       ;
 
@@ -518,8 +518,16 @@
   ```antlr
   mode Path;
 
-  PathIgnored
-      :   IGNORED -> channel(HIDDEN)
+  PathBlockComment
+      :   BLOCK_COMMENT -> type(BlockComment), channel(HIDDEN)
+      ;
+
+  PathLineComment
+      :   LINE_COMMENT -> type(LineComment), channel(HIDDEN)
+      ;
+
+  PathWhitespace
+      :   WHITESPACE -> type(Whitespace), channel(HIDDEN)
       ;
 
   PathSemi

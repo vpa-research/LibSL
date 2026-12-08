@@ -492,7 +492,7 @@ fragment Digits
     :   Digit+
     ;
 
-Digit
+fragment Digit
     :   [0-9]
     ;
 
@@ -542,7 +542,7 @@ fragment BR
     :   [\r\n\u000C]+
     ;
 
-fragment COMMENT
+fragment BLOCK_COMMENT
     :   '/*' .*? '*/'
     ;
 
@@ -550,21 +550,35 @@ fragment LINE_COMMENT
     :   '//' ~[\r\n]*
     ;
 
-fragment IGNORED
+fragment WHITESPACE
     :   WS
     |   BR
-    |   COMMENT
-    |   LINE_COMMENT
     ;
 
-Ignored
-    :   IGNORED -> channel(HIDDEN)
+BlockComment
+    :   BLOCK_COMMENT -> channel(HIDDEN)
+    ;
+
+LineComment
+    :   LINE_COMMENT -> channel(HIDDEN)
+    ;
+
+Whitespace
+    :   WHITESPACE -> channel(HIDDEN)
     ;
 
 mode Path;
 
-PathIgnored
-    :   IGNORED -> channel(HIDDEN)
+PathBlockComment
+    :   BLOCK_COMMENT -> type(BlockComment), channel(HIDDEN)
+    ;
+
+PathLineComment
+    :   LINE_COMMENT -> type(LineComment), channel(HIDDEN)
+    ;
+
+PathWhitespace
+    :   WHITESPACE -> type(Whitespace), channel(HIDDEN)
     ;
 
 PathSemi
