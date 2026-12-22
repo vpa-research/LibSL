@@ -398,9 +398,9 @@
 
 #rule(<decl.struct.scopes>)
 Объявление структурного типа вводит следующие @def:scope[области видимости]:
-- @def:param-scope
-  - @def:member-scope
-  - @def:instance-scope
+- @def:member-scope
+  - @def:param-scope
+    - @def:instance-scope
 
 #rule(<decl.struct.scopes.current>)
 @def:current-scope[Текущей областью видимости] является:
