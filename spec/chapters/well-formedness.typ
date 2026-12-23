@@ -22,7 +22,7 @@
   Например, в @def:struct-decl[объявлении структурного типа] $T$ нельзя объявить поле типа $T$; следующий код ошибочен:
 
   ```libsl
-  struct Recursive {
+  type Recursive {
     val children: array<Recursive>;
   }
   ```
@@ -39,7 +39,7 @@
   Данный пример ошибочен:
 
   ```libsl
-  struct Param<T> {
+  type Param<T> {
     val inner: Param<int32>;
   }
   ```
@@ -82,7 +82,7 @@
   Следующий код является корректным:
 
   ```libsl
-  struct List<T> {
+  type List<T> {
     var next: *List<T>;
   }
   ```

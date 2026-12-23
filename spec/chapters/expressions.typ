@@ -64,7 +64,7 @@
 
 #example[
   ```libsl
-  struct Foo {
+  type Foo {
     val field: int32;
   }
 
@@ -827,7 +827,7 @@
     y = 42;
   }
 
-  struct Foo {
+  type Foo {
     val y: int32;
   }
 

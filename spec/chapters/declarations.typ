@@ -375,7 +375,7 @@
 
 #example[
   ```libsl
-  struct Foo<T> {
+  type Foo<T> {
     val x: int32;
     var y: T;
   }
@@ -829,7 +829,7 @@
 #rule-h(<decl.automaton.constructor>)
 === Конструктор автомата
 #figure(
-  ```libsl
+  ```antlr
   constructorVariable
       :   annotations+=annotation*
           kind=variableKind

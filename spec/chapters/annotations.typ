@@ -81,14 +81,14 @@ LibSL объявляет встроенные аннотации, семанти
   + У двух именованных аргументов одно и то же имя:
 
     ```libsl
-    define annotation example(x: int32)
+    annotation example(x: int32)
     @example(x = 42, x = 24)
     ```
 
   + Именованный аргумент задаёт значение параметра, для которого уже есть неименованный аргумент:
 
     ```libsl
-    define annotation example(x: int32)
+    annotation example(x: int32)
     @example(42, x = 24)
     ```
 ]
@@ -106,14 +106,14 @@ LibSL объявляет встроенные аннотации, семанти
   + Число неименованных аргументов превышает количество параметров:
 
     ```libsl
-    define annotation example(x: int32)
+    annotation example(x: int32)
     @example(1, 2, 3)
     ```
 
   + Имя именованного параметра не соответствует какому-либо параметру:
 
     ```libsl
-    define annotation example(x: int32)
+    annotation example(x: int32)
     @example(missing = 42)
     ```
 ]
