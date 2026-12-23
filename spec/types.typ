@@ -32,7 +32,7 @@
 ).pairs().map(((name, lbl)) => {
   (name, (
     kind: "atom",
-    value: [#safe-link(lbl, skip-raw-box(raw(name)))]
+    value: [#safe-link(lbl, text(skip-raw-box(raw(name)), fill: color-for-class.at("name/type")))]
   ))
 }).to-dict()
 
@@ -45,12 +45,12 @@
   } else if type(arg) == content and arg.func() == raw {
     (
       kind: "atom",
-      value: skip-raw-box(arg),
+      value: text(skip-raw-box(arg), fill: color-for-class.at("name/type")),
     )
   } else if type(arg) == str {
     (
       kind: "atom",
-      value: skip-raw-box(raw(arg)),
+      value: text(skip-raw-box(raw(arg)), fill: color-for-class.at("name/type")),
     )
   } else if type(arg) == dictionary and "kind" in arg {
     arg
@@ -105,7 +105,7 @@
     outer-prec,
     self-prec,
     if t.kind == "atom" {
-      $#text(t.value, fill: color-for-class.at("name/type"))$
+      $#t.value$
     } else if t.kind == "ctor" {
       $#render-type-expr(t.ctor, 0)$
       $chevron.l$
