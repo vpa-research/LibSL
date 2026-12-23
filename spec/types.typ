@@ -1,4 +1,5 @@
 #import "meta.typ": *
+#import "highlight.typ": color-for-class
 
 #let safe-link(loc, body) = context {
   if query(loc).len() > 0 {
@@ -104,7 +105,7 @@
     outer-prec,
     self-prec,
     if t.kind == "atom" {
-      $#t.value$
+      $#text(t.value, fill: color-for-class.at("name/type"))$
     } else if t.kind == "ctor" {
       $#render-type-expr(t.ctor, 0)$
       $chevron.l$

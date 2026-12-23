@@ -55,7 +55,8 @@
 #example[
   Данный пример ошибочен:
 
-  ```libsl
+  // FIXME: setting lang: "libsl" causes a stack overflow...
+  ```
   typealias A<T> = B<T>;
   typealias B<T> = A<T>;
   ```

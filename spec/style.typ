@@ -1,4 +1,5 @@
 #import "meta.typ": *
+#import "highlight.typ": highlight-libsl
 
 #let __render-def-ref(it, target) = {
   let tag = target.slice(4)
@@ -130,6 +131,8 @@
     number-placement: "outside",
     zebra-fill: luma(0%, 4%),
   )
+
+  show raw.where(lang: "libsl"): highlight-libsl
 
   show ref.where(form: "normal"): it => {
     let el = it.element
