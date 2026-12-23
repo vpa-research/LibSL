@@ -567,6 +567,10 @@ Whitespace
     :   WHITESPACE -> channel(HIDDEN)
     ;
 
+INVALID
+    :   .
+    ;
+
 mode Path;
 
 PathBlockComment
@@ -591,4 +595,8 @@ PathStringLit
 
 BarePath
     :   [\p{L}\p{N}!@$%^&*+=/_\\.-]+
+    ;
+
+PathInvalid
+    :   . -> type(INVALID)
     ;
