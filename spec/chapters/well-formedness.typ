@@ -29,7 +29,7 @@
 ]
 
 #impl-spec(impls.rs)[
-  Запрет не реализован.
+  Запрет реализован только для @def:type-alias-decl[объявлений псевдонимов типов].
 ]
 
 #rule(<wf.def-recursion.parametrized>)
@@ -46,7 +46,7 @@
 ]
 
 #impl-spec(impls.rs)[
-  Запрет не реализован.
+  Запрет реализован только для @def:type-alias-decl[объявлений псевдонимов типов].
 ]
 
 #rule(<wf.def-recursion.transitive>)
@@ -55,8 +55,7 @@
 #example[
   Данный пример ошибочен:
 
-  // FIXME: setting lang: "libsl" causes a stack overflow...
-  ```
+  ```libsl
   typealias A<T> = B<T>;
   typealias B<T> = A<T>;
   ```
@@ -72,11 +71,21 @@
 ]
 
 #impl-spec(impls.rs)[
-  Запрет не реализован.
+  Запрет реализован только для @def:type-alias-decl[объявлений псевдонимов типов].
 ]
 
 #rule(<wf.def-recursion.pointer>)
 В определении типа $T$ допускается использовать @def:pointer-type[тип указателя] #type-expr(ptr($T$)).
+
+#explanation[
+  @def:type-alias-decl не определяет новый тип, поэтому данное положение к нему не относится.
+  Таким образом, следующий пример является ошибочным:
+
+  ```libsl
+  typealias A<T> = *B<T>;
+  typealias B<T> = A<T>;
+  ```
+]
 
 #example[
   Следующий код является корректным:
