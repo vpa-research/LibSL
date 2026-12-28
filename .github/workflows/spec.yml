@@ -47,3 +47,4 @@ jobs:
       with:
         name: LibSL specification
         path: grammar/spec/libsl2.pdf
+        archive: false
