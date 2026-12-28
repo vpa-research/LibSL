@@ -1,0 +1,49 @@
+name: LibSL specification
+
+on:
+  push:
+    branches: [ "main" ]
+
+  pull_request:
+    branches: [ "main" ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build the LibSL specification
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: vpa-research/libsl-rs
+        persist-credentials: false
+        submodules: recursive
+
+    - name: Install the wasm32-unknown-unknown target
+      run: rustup target add wasm32-unknown-unknown
+
+    - name: Build the LibSL syntax highlighting plugin
+      run: cargo build -p typst-libsl-highlight --target wasm32-unknown-unknown --profile typst-plugin
+
+    - uses: typst-community/setup-typst@fbac17edf51dfb2f55acc53e0519c58fc4c9f597 # v5.3.3
+      with:
+        typst-version: ^0.15.0
+
+    - name: Link the built highlighting plugin to the spec root
+      run: ln -s ../../target/wasm32-unknown-unknown/typst-plugin/typst_libsl_highlight.wasm grammar/spec/typst-libsl-highlight.wasm
+
+    - name: Install fonts
+      run: sudo apt update -y && sudo apt install fonts-firacode fonts-roboto
+
+    - name: Build a specification PDF
+      run: typst compile main.typ libsl2.pdf --input highlight=typst-libsl-highlight.wasm
+      working-directory: ./grammar/spec
+
+    - name: Upload the specification PDF as an artifact
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: LibSL specification
+        path: grammar/spec/libsl2.pdf
