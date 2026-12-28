@@ -36,7 +36,7 @@ jobs:
       run: ln -s ../../target/wasm32-unknown-unknown/typst-plugin/typst_libsl_highlight.wasm grammar/spec/typst-libsl-highlight.wasm
 
     - name: Install fonts
-      run: sudo apt update -y && sudo apt install fonts-firacode fonts-roboto
+      run: sudo apt-get update -y && sudo apt-get install fonts-firacode fonts-roboto
 
     - name: Build a specification PDF
       run: typst compile main.typ libsl2.pdf --input highlight=typst-libsl-highlight.wasm
